@@ -162,8 +162,11 @@ test("converting content types moves groups to tabs and preserves document type,
     await capturePageScreenshot(page, testInfo, "dashboard-success");
 
     await page.goto(documentTypeUrl);
+    const firstTab = page.locator("uui-tab").filter({ hasText: "First Group" });
+    await expect(firstTab).toBeVisible();
     await expect(page.locator("uui-tab").filter({ hasText: "Second Group" })).toBeVisible();
     await expect(page.locator("uui-tab").filter({ hasText: "Third Group" })).toBeVisible();
+    await firstTab.click();
     await expect.poll(() => inputValues(page, 'input[placeholder="Unnamed"]')).toEqual(["First Group"]);
     await expect.poll(() => inputValues(page, 'input[placeholder="Label..."]')).toEqual(["First Text", "First Number"]);
     await expect(page.locator('uui-button[label="Editor settings"]')).toHaveText(["Textstring", "Numeric"]);

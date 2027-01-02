@@ -7,9 +7,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Build
-        uses: jcdcdev/jcdcdev.Umbraco.GitHub.Build@v18
+        uses: jcdcdev/jcdcdev.Umbraco.GitHub.Build@v19
         with:
           project-name: jcdcdev.Umbraco.GroupsToTabs
           project-path: src/jcdcdev.Umbraco.GroupsToTabs/jcdcdev.Umbraco.GroupsToTabs.csproj
           npm-working-dir: src/jcdcdev.Umbraco.GroupsToTabs.Client
           npm-enabled: true
+      - name: Test
+        uses: jcdcdev/jcdcdev.Umbraco.GitHub.Test@v19
+        with:
+          npm-working-dir: src/jcdcdev.Umbraco.GroupsToTabs.Client
+          npm-run-command: test:ci

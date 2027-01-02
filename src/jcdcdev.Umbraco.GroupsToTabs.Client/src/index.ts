@@ -12,18 +12,7 @@ export const onInit: UmbEntryPointOnInit = (_host, extensionRegistry) => {
             return;
         }
 
-        const config = _auth.getOpenApiConfiguration();
-        client.setConfig({
-            auth: config.token,
-            baseUrl: config.base,
-            credentials: config.credentials,
-        });
-
-        client.interceptors.request.use(async (request, _options) => {
-            const token = await _auth.getLatestToken();
-            request.headers.set('Authorization', `Bearer ${token}`);
-            return request;
-        });
+        _auth.configureClient(client);
 
         new GroupsToTabsContext(_host);
     });
